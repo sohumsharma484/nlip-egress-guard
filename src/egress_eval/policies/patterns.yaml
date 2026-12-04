@@ -1,0 +1,6 @@
+# Pattern rules only, with normalisation. No model downloads: for a quick try-out and for tests.
+default_action: mask
+detectors:
+  - regex
+normalisation:
+  enabled: true

@@ -1,0 +1,16 @@
+# The same as strict.yaml, under the name of its mode.
+mode: secure
+default_action: mask
+detectors:
+  - regex
+  - egress_eval.guards.credsweeper_guard:guard
+  - egress_eval.guards.cbx_secrets:guard
+  - egress_eval.guards.privacy_filter:guard
+  - egress_eval.guards.presidio_guard:guard
+normalisation:
+  enabled: true
+  # The cleaned and decoded copies are checked by the fast detectors only (a few milliseconds).
+  detectors:
+    - regex
+    - egress_eval.guards.credsweeper_guard:guard
+    - egress_eval.guards.cbx_secrets:guard

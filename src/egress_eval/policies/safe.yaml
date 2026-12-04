@@ -1,0 +1,18 @@
+# Safe mode: the same detectors as secure, but dates, addresses and URLs pass. Those three kinds are what
+# users most often ask for, and masking them is what breaks answers. Secrets, names, emails, phone numbers
+# and identifiers are still masked.
+mode: safe
+default_action: mask
+detectors:
+  - regex
+  - egress_eval.guards.credsweeper_guard:guard
+  - egress_eval.guards.cbx_secrets:guard
+  - egress_eval.guards.privacy_filter:guard
+  - egress_eval.guards.presidio_guard:guard
+normalisation:
+  enabled: true
+  # The cleaned and decoded copies are checked by the fast detectors only (a few milliseconds).
+  detectors:
+    - regex
+    - egress_eval.guards.credsweeper_guard:guard
+    - egress_eval.guards.cbx_secrets:guard

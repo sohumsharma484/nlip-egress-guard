@@ -1,0 +1,15 @@
+# Change nothing, record everything. For measuring what a deployment would mask before enforcing.
+default_action: log_only
+on_error: pass
+detectors:
+  - regex
+  - egress_eval.guards.credsweeper_guard:guard
+  - egress_eval.guards.cbx_secrets:guard
+  - egress_eval.guards.privacy_filter:guard
+  - egress_eval.guards.presidio_guard:guard
+normalisation:
+  enabled: true
+  detectors:
+    - regex
+    - egress_eval.guards.credsweeper_guard:guard
+    - egress_eval.guards.cbx_secrets:guard
